@@ -1,0 +1,1 @@
+The account creation will be linked to a table in our DynamoDB database.
