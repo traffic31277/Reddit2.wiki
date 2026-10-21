@@ -1,1 +1,0 @@
-Logging in will be checked through the AWS Cognito user pool of created users.
