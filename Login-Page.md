@@ -13,6 +13,8 @@ The username field will allow the user to enter their username and the password 
 
 # Handle Login
 
-Logging in currently will await for the given credentials. If the following credentials do not exist in the database, then an error will be thrown and access will be denied. Otherwise, access will be granted to the next page.
+Logging in currently will await for the given credentials. If the following credentials do not exist in the database, then an error will be thrown and access will be denied. Otherwise, access will be granted to the next page. 
+
+The login also works on a loading feature. The loading feature will be originally set to false. This is the default state of the button, where the "login" text will display. Upon the click of the login button, it will be set to true where "Logging in.." will be displayed. This will disallow the user to click the button more than one time and also let the user know that their information is currently being processed. 
 
 ![image](https://cdn.discordapp.com/attachments/1005644912781434914/1562483968996020315/image.png?ex=6ada2817&is=6ad8d697&hm=10bb2fc101816acc237448fcf18eb083fb75b26d7220c0948b48ef85d5cb9aef&)
