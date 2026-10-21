@@ -1,0 +1,1 @@
+The authentication for the website will be routed through Cognito.
