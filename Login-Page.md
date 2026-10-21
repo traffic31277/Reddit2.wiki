@@ -9,7 +9,7 @@ The login page has 3 main components:
 
 ![image](https://media.discordapp.net/attachments/1005644912781434914/1562476376433500300/image.png?ex=6ada2105&is=6ad8cf85&hm=39e6ec1033b2675305b2bd4a214fc2a862143829af4bb01b6fbe2a0ea2525a1f&=&format=webp&quality=lossless)
 
-The username field will allowed the user to enter their username and the password field will allow the user to enter their password. The login button will process the given information and check to see if the given credentials are valid.
+The username field will allow the user to enter their username and the password field will allow the user to enter their password. The login button will process the given information and check to see if the given credentials are valid.
 
 # Handle Login
 
