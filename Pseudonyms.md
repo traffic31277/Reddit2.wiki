@@ -53,7 +53,16 @@ Finally, the adjective and animal strings are concatenated and returned.
 
 ## Storage
 Pseudonyms are stored both the User and the UsedPseudonyms tables. The former lets us link each pseudonym to a specifc user, and the latter is used to efficiently track which pseudonyms are currently in use. 
-
+Below is the schema definitions for both the User and the UsedPseudonyms tables for clarity.
+```Typescript
+UsedPseudonyms: a.model({
+  id: a.id().required(),
+}),
+User: a.model({
+  pseudonym: a.string().required(),
+  hasSuggestion: a.boolean().required() // Could remove this, only used on make suggestion page to prevent users from making multiple suggestions
+}),
+```
 ## Weekly Reset
 We use a scheduled lambda function to facilitate the weekly reset. The resource file for this function defines the specific time that it runs and a timeout.
 ```Typescript
