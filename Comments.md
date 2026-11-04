@@ -1,6 +1,6 @@
 A user will also be allowed to comment on other peoples suggestions. Users can click the comments button on a suggestion to view existing comments or post their own.
 
-<img width="1278" height="582" alt="image" src="https://github.com/user-attachments/assets/4977a92d-7121-4618-8227-9b569925f8fe" />
+<img width="631" height="134" alt="image" src="https://github.com/user-attachments/assets/370cbc2f-06d9-4dc0-b594-e33b7d41c911" />
 
 The comment also stores the user's pseudonym and text. Once submitted, the comment appears under the suggestion, and the total comment count increases.
 
