@@ -4,7 +4,7 @@ To maintain anonymity, every user will be randomly assigned a pseudonym. This ps
 ## Generation
 Pseudonyms consist of an adjective and an animal name. In our database is the PseudonymPool table, which stores 500 adjectives and 100 animal words. Each word is assigned a partition key for ease of access, represented by the _id(string)_ in the database. We generated this table using a custom javascript script that formats an array of strings into DynamoDB item format.
 
-<img width="640``" height="400" alt="image" src="https://github.com/user-attachments/assets/995f32f7-304b-4dac-b7fc-48233bbc6ce8" />
+<img width="640" height="420" alt="image" src="https://github.com/user-attachments/assets/bdf7d53f-0353-41c9-b795-4d4089253c3a" />
 
 To generate a new pseudonym, we randomly generate an integer (0-499 for adjectives, 0-99 for animals) and build the partition key.
 ```typescript
@@ -51,26 +51,64 @@ Finally, the adjective and animal strings are concatenated and returned.
   return adjectiveWord + animalWord;
 ```
 
+## Assigning a Pseudonym
+A user's pseudonym must be unique from all other users' pseudonyms. To ensure this, a generated pseudonym is compared to the currently used pseudonyms to make sure no overlap occurs.
+
+To check for uniqueness, the UsedPseudonyms table is queried using the newly generated pseudonym as the key. If the query fails, the newly generated pseudonym is not currently used and is thus valid. Otherwise, a new pseudonym is generated.
+
+```Typescript
+    const response = await externalClient.send(
+      new GetCommand({
+        TableName: USED_PSEUDONYMS_TABLE_NAME,
+        Key: {
+          id: pseudonym, // Partition Key
+        }
+      })
+    );
+
+    if (!response.Item) {
+      uniqueCheck = true;
+    }
+```
+
+Once a unique pseudonym is generated, it gets added to the UsedPseudonym table to ensure that it can't be used again, and the current user's pseudonym field is updated.
+
+```Typescript
+// Add the new pseudonym to the UsedPseudonym table so that it cannot be used again this week.
+  await externalClient.send(
+    new PutCommand({
+      TableName: USED_PSEUDONYMS_TABLE_NAME,
+      Item: {
+        id: pseudonym, // Partition Key
+      }
+    })
+  );
+
+  // Update this user's pseudonym field with the new pseudonym.
+  await externalClient.send(
+    new UpdateCommand({
+      TableName: USERS_TABLE_NAME,
+      Key: {
+        userId: userId
+      },
+      UpdateExpression: "SET #pseudonym = :pseudonym",
+      ExpressionAttributeNames: { "#pseudonym": "pseudonym" },
+      ExpressionAttributeValues: { ":pseudonym": pseudonym } 
+    })
+  );
+```
+
+
 ## Storage
 Pseudonyms are stored both the User and the UsedPseudonyms tables. The former lets us link each pseudonym to a specifc user, and the latter is used to efficiently track which pseudonyms are currently in use. 
-Below is the schema definitions for both the User and the UsedPseudonyms tables for clarity.
-```Typescript
-UsedPseudonyms: a.model({
-  id: a.id().required(),
-}),
-User: a.model({
-  pseudonym: a.string().required(),
-  hasSuggestion: a.boolean().required() // Could remove this, only used on make suggestion page to prevent users from making multiple suggestions
-}),
-```
+
 ## Weekly Reset
 We use a scheduled lambda function to facilitate the weekly reset. The resource file for this function defines the specific time that it runs and a timeout.
 ```Typescript
 export const weeklyReset = defineFunction({
   name: "weekly-reset",
-  timeoutSeconds: 30,
-  schedule: "2 1 ? * 1 *", // Every sunday at 21:00 (9pm)
-  // schedule: "every 1m"
+  timeoutSeconds: 60,
+  schedule: "0 6 ? * 2 *", // Every Monday at 6:00 am in UTC (AKA Monday at 12:00am CST)
 });
 ```
 When called, this function first retrieves the list of users from the database.
