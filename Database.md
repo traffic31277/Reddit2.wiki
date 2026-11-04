@@ -1,6 +1,5 @@
 # Database
 This project uses DynamoDB tables to store our data. The specific tables are as follows:
-<img width="692" height="426" alt="image" src="https://github.com/user-attachments/assets/6b5fa19d-476e-4eb8-bfd8-d47c3105cc49" />
 
 ## Users
 The Users table stores information about each user. This is separate from their AWS Cognito account, which stores authentication information. The values of this table are:
