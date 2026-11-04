@@ -4,4 +4,4 @@ Signing up works by calling the SignUp function that connects to the Cognito aut
 
 Once the email verification is complete, the user account will be fully complete. The user will be able to login to the application and see the mailbox page.
 
-<img width="1127" height="908" alt="image" src="https://github.com/user-attachments/assets/f331af2a-fa91-40d6-bb7a-b37dd9e8b6cf" />
+<img width="900" height="800" alt="image" src="https://github.com/user-attachments/assets/f331af2a-fa91-40d6-bb7a-b37dd9e8b6cf" />
