@@ -1,11 +1,9 @@
-In order to make a suggestion, a user must first navigate to the Mailbox page.
+In order to make a suggestion, a user must first navigate to the Mailbox page (accessible from home button or `/mail`.
 
-<img width="680" height="390" alt="image" src="https://github.com/user-attachments/assets/c2d9368b-1001-49c9-ae52-7fe7499a7eac" />
+<img width="794" height="860" alt="image" src="https://github.com/user-attachments/assets/8e3f999b-a720-48d3-9f25-5e3a0f789a2c" />
 
-The mailbox page contains:
-- Mailbox icon
-- Submit Suggestion button
+The page has a button on it that allows users to submit suggestions, however this button is only visible if they are allowed to make a suggestion. Selecting this button navigates the user to the make suggestion page.
 
-The submit suggestion button will navigate to our submit suggestion page. The purpose of this page is give a layer between the home page and the submit suggestion page. This allows for seamless navigation.
+The function that checks if they are allowed checks if the user is logged in to a valid account AND if they have already made a suggestion in the allotted period. 
 
-The user will be unable to access the submit suggestion page if they have already submitted a suggestion this week. To do this, the page will check the current user's hasSuggestion field. If it is true, the submit suggestion button won't load.
+<img width="537" height="568" alt="image" src="https://github.com/user-attachments/assets/c726ca2e-954c-4590-b3b7-2ec5d1adc4ee" />
