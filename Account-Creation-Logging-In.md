@@ -3,7 +3,7 @@ The landing page will be the first page displayed to the user before access is g
 
 <img width="796" height="626" alt="image" src="https://github.com/user-attachments/assets/5254f2b3-c543-4155-aaf3-658ddbad13ca" />
 
-## The Components
+## Login & Signup
 The login page has 3 main components:
 - Username(Email)
 - Password
